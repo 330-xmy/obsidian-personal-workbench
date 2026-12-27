@@ -8737,3 +8737,55 @@ body .modal.pwn-detail-native-mobile :is(.pwn-timeline-item-body, .pwn-detail-pr
   .pwn-today-bar { padding: 10px; }
   .pwn-today-action { flex: 1 1 auto; justify-content: center; padding: 9px 10px; }
 }
+
+
+/* 方案 A：状态小圆点 + 下划线页签 (0.8.4) */
+body :is(.pwn, .modal.pwn-modal) :is(button.pwn-detail-badge, .pwn-status-control) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 2px 4px !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body :is(.pwn, .modal.pwn-modal) :is(button.pwn-detail-badge, .pwn-status-control)::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--pwn-state-tone, var(--pwn-hands-on-tone, #e8a13a));
+}
+.pwn-status-control[data-status-label="选题"] { --pwn-state-tone: #e8a13a; }
+body :is(.pwn, .modal.pwn-modal) :is(.pwn-filter-pill, .pwn-bgm-filter > button, .pwn-bgm-genres > button, .pwn-category-chips > button):not([hidden]) {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 4px !important;
+  color: var(--text-muted) !important;
+}
+body :is(.pwn, .modal.pwn-modal) :is(.pwn-filter-pill, .pwn-bgm-filter > button, .pwn-bgm-genres > button, .pwn-category-chips > button)[aria-pressed="true"] {
+  color: var(--text-normal) !important;
+  font-weight: 700;
+  border-bottom-color: var(--interactive-accent) !important;
+}
+.pwn-parameter-group > :is(h2, h3, h4) {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.pwn-parameter-tool-row .pwn-select-trigger {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  font-weight: 600;
+}
