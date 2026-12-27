@@ -4909,7 +4909,6 @@ class WorkbenchView extends ItemView {
         .sort((a, b) => a.title.localeCompare(b.title, "zh-CN") || a.file.path.localeCompare(b.file.path));
       renderHomeTasks();
       renderHomeProjects();
-      this.renderTodayBar?.();
       repaintTaskOverview?.();
     };
     const queuePurchaseRefresh = () => {
@@ -5292,7 +5291,6 @@ class WorkbenchView extends ItemView {
         refreshLife();
         if (board === "capture") refreshCapture();
         if (activeSection === cnc) refreshCnc();
-        this.renderTodayBar?.();
       }, row);
     };
 
@@ -12046,7 +12044,6 @@ class WorkbenchView extends ItemView {
         refreshLife();
         if (board === "capture" && !captureRows.contains(captureRows.ownerDocument.activeElement)) refreshCapture();
         if (activeSection === cnc) refreshCnc();
-        this.renderTodayBar?.();
       }, 80);
     };
     const tabs = [[captureTab, captureRoot()], [videoTab, videoFolder()], [makingTab, "手工项目"], [lifeTab, "生活资料"]];
@@ -12064,33 +12061,6 @@ class WorkbenchView extends ItemView {
       this.registerEvent(this.app.vault.on(event, (file, oldPath) => { refreshPurchasePath(file, oldPath); schedule(); }));
     }
 
-
-    const todayBar = createCard(capturePanel, "pwn-today-bar");
-    captureToolbar.after(todayBar);
-    this.renderTodayBar = () => {
-      todayBar.empty();
-      const actions = todayBar.createDiv({ cls: "pwn-today-actions" });
-      const action = (label, icon, run) => {
-        const button = actions.createEl("button", { cls: "pwn-today-action", attr: { type: "button" } });
-        setIcon(button.createSpan({ attr: { "aria-hidden": "true" } }), icon);
-        button.createSpan({ text: label });
-        button.onclick = run;
-      };
-      action("记一条", "pen-line", () => {
-        switchBoard("capture");
-        setTimeout(() => captureInput.body.focus({ preventScroll: true }), 60);
-      });
-      action("待办", "list-checks", () => openTaskOverview());
-      action("搜索", "search", () => {
-        switchBoard("capture");
-        const panel = captureSearch.closest(".pwn-board-search");
-        if (panel) panel.hidden = false;
-        setTimeout(() => captureSearch.focus({ preventScroll: true }), 60);
-      });
-      action("新建项目", "plus", () => startProject());
-      action("健康检查", "clipboard-check", () => this.plugin.openHealthCheck());
-    };
-    this.renderTodayBar();
 
     this.runWorkbenchAction = action => {
       if (action === "capture") {
