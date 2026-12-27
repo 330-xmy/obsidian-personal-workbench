@@ -1,7 +1,7 @@
 {
   "id": "personal-workbench-next",
   "name": "个人工作台",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "minAppVersion": "1.5.0",
   "description": "一站式个人工作台：随记、视频、手工项目、资料库、待办与订阅，都在一个地方操作。",
   "author": "Personal",

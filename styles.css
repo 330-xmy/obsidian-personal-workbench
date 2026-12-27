@@ -8789,3 +8789,43 @@ body :is(.pwn, .modal.pwn-modal) :is(.pwn-filter-pill, .pwn-bgm-filter > button,
   color: var(--text-muted) !important;
   font-weight: 600;
 }
+
+
+/* 参数列表收紧 (0.8.5) */
+body .modal.pwn-modal :is(.pwn-timeline-item-body > :is(h2, h3, h4), .pwn-parameter-group > :is(h2, h3, h4)) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 6px !important;
+  margin: 14px 0 8px !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+body .modal.pwn-modal :is(.pwn-timeline-item-body > :is(h2, h3, h4), .pwn-parameter-group > :is(h2, h3, h4))::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--background-modifier-border);
+}
+.pwn-laser-process { display: none !important; }
+.pwn-parameter-compact-row > .pwn-parameter-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.pwn-parameter-compact-row > .pwn-parameter-metrics > .pwn-parameter-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.pwn-parameter-compact-row .pwn-parameter-metric dt { font-size: var(--font-ui-smaller); }
+.pwn-parameter-compact-row .pwn-parameter-metric dd { font-size: 15px; }
