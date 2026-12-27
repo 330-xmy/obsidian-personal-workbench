@@ -8861,3 +8861,25 @@ body .modal.pwn-modal :is(.pwn-timeline-item-body > :is(h2, h3, h4), .pwn-parame
   .pwn-parameter-group .pwn-parameter-compact-row { grid-template-columns: 1fr; row-gap: 3px; }
   .pwn-parameter-compact-row > .pwn-parameter-metrics { justify-content: flex-start; }
 }
+
+
+/* 参数行恢复格子样式 (0.8.7) */
+.pwn-parameter-group .pwn-parameter-compact-row {
+  display: block;
+  padding: 8px 4px !important;
+}
+.pwn-parameter-compact-row > .pwn-parameter-item-header { margin-block-end: 4px !important; }
+.pwn-parameter-compact-row > .pwn-parameter-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  justify-content: normal;
+}
+.pwn-parameter-compact-row > .pwn-parameter-metrics > .pwn-parameter-metric {
+  display: block;
+  background: var(--background-secondary) !important;
+  padding: 4px 6px !important;
+  border-radius: 6px !important;
+}
+.pwn-parameter-compact-row .pwn-parameter-metric dd { font-size: inherit; }
+.pwn-parameter-compact-row > .pwn-parameter-item-notes { margin-top: 6px; color: inherit; }
