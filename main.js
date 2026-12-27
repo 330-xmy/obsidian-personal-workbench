@@ -12068,29 +12068,8 @@ class WorkbenchView extends ItemView {
     const todayBar = createCard(capturePanel, "pwn-today-bar");
     captureToolbar.after(todayBar);
     this.renderTodayBar = () => {
-      const now = new Date();
-      const today = dayKey(now);
-      const notes = this.app.vault.getMarkdownFiles().filter(file => !file.path.startsWith("."));
-      const frontmatter = file => this.app.metadataCache.getFileCache(file)?.frontmatter || {};
-      const remainingTasks = purchaseGroups.flatMap(group => group.tasks).filter(task => !task.completed).length;
-      const videoActive = notes.filter(file => inside(file.path, videoFolder())
-        && /制作中|拍摄中|剪辑中|待剪辑/.test(String(frontmatter(file).status || ""))).length;
-      const makingActive = notes.filter(file => isHandsOn(file.path)
-        && /制作中|进行中|完善中/.test(String(frontmatter(file).status || ""))).length;
-      const expiryLimit = dayKey(new Date(Date.now() + 14 * 24 * 60 * 60 * 1000));
-      const expiring = notes.filter(file => {
-        const data = frontmatter(file);
-        const expires = String(data.subscription_expires || "").slice(0, 10);
-        return data.workbench_type === "subscription" && expires && expires <= expiryLimit
-          && data.subscription_stopped !== true;
-      }).length;
-      const editedToday = notes.filter(file => dayKey(new Date(file.stat.mtime)) === today).length;
-      const recent = [...notes].sort((a, b) => b.stat.mtime - a.stat.mtime).slice(0, 3);
       todayBar.empty();
-      const head = todayBar.createDiv({ cls: "pwn-today-head" });
-      const weekday = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][now.getDay()];
-      head.createEl("h2", { text: "今天 · " + (now.getMonth() + 1) + "月" + now.getDate() + "日 " + weekday });
-      const actions = head.createDiv({ cls: "pwn-today-actions" });
+      const actions = todayBar.createDiv({ cls: "pwn-today-actions" });
       const action = (label, icon, run) => {
         const button = actions.createEl("button", { cls: "pwn-today-action", attr: { type: "button" } });
         setIcon(button.createSpan({ attr: { "aria-hidden": "true" } }), icon);
@@ -12110,26 +12089,6 @@ class WorkbenchView extends ItemView {
       });
       action("新建项目", "plus", () => startProject());
       action("健康检查", "clipboard-check", () => this.plugin.openHealthCheck());
-      const stats = todayBar.createDiv({ cls: "pwn-today-stats" });
-      const stat = (label, value, run) => {
-        const item = stats.createEl("button", { cls: "pwn-today-stat", attr: { type: "button" } });
-        item.createSpan({ cls: "pwn-today-stat-value", text: String(value) });
-        item.createSpan({ cls: "pwn-today-stat-label", text: label });
-        item.onclick = run;
-      };
-      stat("未完成待办", remainingTasks, () => openTaskOverview());
-      stat("视频进行中", videoActive, () => switchBoard("video"));
-      stat("手工进行中", makingActive, () => switchBoard("making"));
-      stat("订阅快到期", expiring, () => this.plugin.openHealthCheck());
-      stat("今日已编辑", editedToday, () => switchBoard("capture"));
-      if (recent.length) {
-        const recentRow = todayBar.createDiv({ cls: "pwn-today-recent" });
-        recentRow.createSpan({ cls: "pwn-today-recent-label", text: "最近编辑" });
-        for (const file of recent) {
-          const button = recentRow.createEl("button", { cls: "pwn-link", text: file.basename, attr: { type: "button", title: file.path } });
-          button.onclick = () => void this.app.workspace.getLeaf(false).openFile(file);
-        }
-      }
     };
     this.renderTodayBar();
 

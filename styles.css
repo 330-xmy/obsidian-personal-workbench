@@ -8727,3 +8727,13 @@ body .modal.pwn-detail-native-mobile :is(.pwn-timeline-item-body, .pwn-detail-pr
   .pwn-today-action { padding: 10px 14px; }
   .pwn-today-stats { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 }
+
+
+/* 今日快捷栏精简 (0.8.1) */
+.pwn-today-bar { margin: 0 0 12px; padding: 10px 12px; }
+.pwn-today-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pwn-today-action { padding: 7px 14px; }
+@media (max-width: 768px) {
+  .pwn-today-bar { padding: 10px; }
+  .pwn-today-action { flex: 1 1 auto; justify-content: center; padding: 9px 10px; }
+}
