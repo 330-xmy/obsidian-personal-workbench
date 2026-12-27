@@ -12268,14 +12268,32 @@ module.exports = class WorkbenchPlugin extends Plugin {
   }
 
   async checkForUpdate(manual) {
-    const base = "https://raw.githubusercontent.com/330-xmy/obsidian-personal-workbench/main/";
+    const bases = [
+      "https://raw.githubusercontent.com/330-xmy/obsidian-personal-workbench/main/",
+      "https://cdn.jsdelivr.net/gh/330-xmy/obsidian-personal-workbench@main/",
+      "https://fastly.jsdelivr.net/gh/330-xmy/obsidian-personal-workbench@main/",
+    ];
+    const fetchText = async name => {
+      let lastError;
+      for (const base of bases) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            return (await requestUrl({ url: base + name + "?t=" + Date.now() })).text;
+          } catch (error) {
+            lastError = error;
+            await new Promise(resolve => setTimeout(resolve, 800 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastError;
+    };
     try {
       if (!manual) {
         const last = Number(localStorage.getItem("personal-workbench-update-check") || 0);
         if (Date.now() - last < 12 * 60 * 60 * 1000) return;
       }
       localStorage.setItem("personal-workbench-update-check", String(Date.now()));
-      const remote = (await requestUrl({ url: base + "manifest.json?t=" + Date.now() })).json;
+      const remote = JSON.parse(await fetchText("manifest.json"));
       const newer = String(remote.version).split(".").map(Number);
       const current = String(this.manifest.version).split(".").map(Number);
       const isNewer = newer.some((part, index) => part !== (current[index] || 0)
@@ -12296,7 +12314,7 @@ module.exports = class WorkbenchPlugin extends Plugin {
         try {
           const files = {};
           for (const name of ["main.js", "styles.css", "manifest.json"]) {
-            files[name] = (await requestUrl({ url: base + name + "?t=" + Date.now() })).text;
+            files[name] = await fetchText(name);
           }
           if (files["main.js"].length < 100000 || !files["main.js"].includes("personal-workbench-next")) {
             throw new Error("下载到的代码不完整，已取消更新");
