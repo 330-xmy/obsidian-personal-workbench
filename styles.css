@@ -8829,3 +8829,35 @@ body .modal.pwn-modal :is(.pwn-timeline-item-body > :is(h2, h3, h4), .pwn-parame
 }
 .pwn-parameter-compact-row .pwn-parameter-metric dt { font-size: var(--font-ui-smaller); }
 .pwn-parameter-compact-row .pwn-parameter-metric dd { font-size: 15px; }
+
+
+/* 参数列表行间分隔 (0.8.6) */
+body .modal.pwn-modal :is(.pwn-timeline-item-body > :is(h2, h3, h4), .pwn-parameter-group > :is(h2, h3, h4)) > * {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.pwn-parameter-group .pwn-parameter-compact-row {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) 1fr;
+  align-items: baseline;
+  column-gap: 16px;
+  padding: 10px 4px !important;
+}
+.pwn-parameter-group .pwn-parameter-compact-row + .pwn-parameter-compact-row {
+  border-block-start: 1px solid var(--background-modifier-border) !important;
+}
+.pwn-parameter-compact-row > .pwn-parameter-item-header { margin: 0 !important; }
+.pwn-parameter-compact-row > .pwn-parameter-item-header > .pwn-parameter-row-title { font-size: 16px; }
+.pwn-parameter-compact-row > .pwn-parameter-metrics { justify-content: flex-end; }
+.pwn-parameter-compact-row > .pwn-parameter-item-notes {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+@media (max-width: 600px) {
+  .pwn-parameter-group .pwn-parameter-compact-row { grid-template-columns: 1fr; row-gap: 3px; }
+  .pwn-parameter-compact-row > .pwn-parameter-metrics { justify-content: flex-start; }
+}
